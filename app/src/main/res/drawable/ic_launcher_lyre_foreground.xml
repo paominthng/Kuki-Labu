@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Gold six-point star from the Kuki flag. -->
+<!-- Gold Star of David from the Kuki flag: two triangles. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="1024" android:viewportHeight="1024">
-    <path android:fillColor="#FFD9A441" android:pathData="M512,332 L566,438 L682,438 L588,512 L624,626 L512,552 L400,626 L436,512 L342,438 L458,438 Z" />
-    <path android:fillColor="#FFFFFFFF" android:pathData="M512,452 L548,512 L512,572 L476,512 Z" />
+    <path android:strokeColor="#FFD9A441" android:strokeWidth="34"
+        android:fillColor="#00000000"
+        android:pathData="M512,340 L660,596 L364,596 Z" />
+    <path android:strokeColor="#FFD9A441" android:strokeWidth="34"
+        android:fillColor="#00000000"
+        android:pathData="M512,684 L364,428 L660,428 Z" />
 </vector>
