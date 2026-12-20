@@ -350,15 +350,16 @@ fun AmbientStyleBackdrop(
                         color = Color(0x4DC1272D),
                     )
                     // Woven band.
+                    val bandTop = 30.dp.toPx()
                     val bandH = 34.dp.toPx()
-                    drawRect(Color(0xFF111111), size = androidx.compose.ui.geometry.Size(w, bandH))
-                    drawRect(Color(0xFFC1272D), topLeft = Offset(0f, bandH), size = androidx.compose.ui.geometry.Size(w, 3.dp.toPx()))
-                    drawRect(Color(0xFFD9A441), topLeft = Offset(0f, bandH + 3.dp.toPx()), size = androidx.compose.ui.geometry.Size(w, 2.dp.toPx()))
+                    drawRect(Color(0xFF111111), topLeft = Offset(0f, bandTop), size = androidx.compose.ui.geometry.Size(w, bandH))
+                    drawRect(Color(0xFFC1272D), topLeft = Offset(0f, bandTop + bandH), size = androidx.compose.ui.geometry.Size(w, 3.dp.toPx()))
+                    drawRect(Color(0xFFD9A441), topLeft = Offset(0f, bandTop + bandH + 3.dp.toPx()), size = androidx.compose.ui.geometry.Size(w, 2.dp.toPx()))
                     val step = 44.dp.toPx()
                     var x = step / 2f
                     var i = 0
                     while (x < w + step) {
-                        val cy = bandH / 2f
+                        val cy = bandTop + bandH / 2f
                         val r = 11.dp.toPx()
                         val diamond = Path().apply {
                             moveTo(x, cy - r); lineTo(x + r, cy); lineTo(x, cy + r); lineTo(x - r, cy); close()
