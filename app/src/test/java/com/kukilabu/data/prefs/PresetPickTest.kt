@@ -72,8 +72,8 @@ class PresetPickTest {
     }
 
     @Test fun noSavedThemeIsLiquidGlass() {
-        assertEquals(UiStyle.LIQUID_GLASS, parseUiStyle(null))
-        assertEquals(UiStyle.LIQUID_GLASS, parseUiStyle("NOT_A_THEME"))
+        assertEquals(UiStyle.KUKI_HERITAGE, parseUiStyle(null))
+        assertEquals(UiStyle.KUKI_HERITAGE, parseUiStyle("NOT_A_THEME"))
         assertEquals(UiStyle.NORDIC_ZEN, parseUiStyle("NORDIC_ZEN"))
         // So re-picking Liquid Glass before any theme was saved keeps the customizations too.
         assertNull(overridesAfterPresetPick(parseUiStyle(null), UiStyle.LIQUID_GLASS, custom))

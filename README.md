@@ -34,7 +34,7 @@
 | **Search** | Any title, first line, lyric line or writer, ranked — spelling variants included. |
 | **Saved** | Favourites in your own collections, the last 100 hymns, and setlists. |
 | **Setlists** | Plan a service, then run it: the next hymn is one tap (or a countdown) away. |
-| **Make it yours** | 20 styles with light, dark and AMOLED themes, 20 fonts, text size and spacing, sol-fa, your own chords. |
+| **Make it yours** | 21 styles, led by Kuki Heritage (flag green, white and red with a woven diamond pattern), plus light, dark and AMOLED themes, 20 fonts, text size and spacing, sol-fa, your own chords. |
 | **Share** | Verses as a picture card or as text. |
 | **Sync and backup** | Optional Sync with Google keeps favourites and setlists on your phones; or save a backup file. |
 | **Updates** | New app versions and new hymn texts from Settings, checked and signed. |

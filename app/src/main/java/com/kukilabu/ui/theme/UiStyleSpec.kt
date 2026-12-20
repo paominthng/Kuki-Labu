@@ -50,6 +50,7 @@ enum class BackdropKind {
     EMBER_AURORA,   // Deep espresso + warm glowing amber-crimson aurora
     SYNTHWAVE_NEON, // Deep ultraviolet + glowing hot-magenta & cyan neon orbs
     CHROME_Y2K,     // Cool metallic silver-ice Y2K sheen gradient
+    KUKI_HERITAGE,  // Flag diagonal + traditional woven diamond bands
     SOLID,          // Clean solid canvas
 }
 
@@ -128,10 +129,82 @@ data class AppStyleSpec(
     val numberBadgeOverride: BadgeStyleOverride? = null,
 )
 
-val LocalAppStyle = compositionLocalOf { styleSpecFor(UiStyle.LIQUID_GLASS) }
+val LocalAppStyle = compositionLocalOf { styleSpecFor(UiStyle.KUKI_HERITAGE) }
 val LocalHazeState = compositionLocalOf<HazeState?> { null }
 
 fun styleSpecFor(style: UiStyle): AppStyleSpec = when (style) {
+    UiStyle.KUKI_HERITAGE -> AppStyleSpec(
+        style = style,
+        isDark = false,
+        colors = lightColorScheme(
+            primary = Color(0xFF0B6B4F),
+            onPrimary = Color.White,
+            primaryContainer = Color(0xFFD9EFE4),
+            onPrimaryContainer = Color(0xFF063B2C),
+            secondary = Color(0xFFC1272D),
+            onSecondary = Color.White,
+            secondaryContainer = Color(0xFFFBE3E1),
+            onSecondaryContainer = Color(0xFF641114),
+            tertiary = Color(0xFFB8860B),
+            onTertiary = Color.White,
+            tertiaryContainer = Color(0xFFFFF0BF),
+            onTertiaryContainer = Color(0xFF4A3500),
+            background = Color(0xFFFFFBF2),
+            onBackground = Color(0xFF17130E),
+            surface = Color(0xFFFFFFFF),
+            onSurface = Color(0xFF17130E),
+            surfaceVariant = Color(0xFFF3EAD8),
+            onSurfaceVariant = Color(0xFF55483A),
+            outline = Color(0xFF8A7A63),
+            outlineVariant = Color(0xFFE3D5BC),
+            surfaceContainerLowest = Color.White,
+            surfaceContainerLow = Color(0xFFFFF7E8),
+            surfaceContainer = Color(0xFFFBF0DA),
+            surfaceContainerHigh = Color(0xFFF5E5C8),
+        ),
+        surfaceKind = SurfaceKind.STANDARD,
+        badgeKind = BadgeKind.PILL_FILLED,
+        backdropKind = BackdropKind.KUKI_HERITAGE,
+        dockKind = DockKind.STANDARD_PILL,
+        canvasBg = Color(0xFFFFFBF2),
+        cardBg = Color(0xFFFFFFFF),
+        cardBorder = Color(0xFFE7D8B8),
+        cardBorderWidth = 1.dp,
+        cardRadius = 20.dp,
+        cardElevation = 1.dp,
+        heroStart = Color(0xFF0B6B4F),
+        heroEnd = Color(0xFF8F1D22),
+        heroBorder = Color(0xFFD9A441),
+        heroTitle = Color.White,
+        heroSubtitle = Color(0xFFFFE9A8),
+        heroArrowBg = Color(0xFFD9A441),
+        heroArrowTint = Color(0xFF17130E),
+        heroRadius = 24.dp,
+        pillActiveBg = Color(0xFF0B6B4F),
+        pillActiveText = Color.White,
+        pillInactiveBg = Color(0xFFFFF3D6),
+        pillInactiveText = Color(0xFF3D2E1A),
+        pillInactiveBorder = Color(0xFFE7D8B8),
+        iconButtonBg = Color(0xFFFFF3D6),
+        iconButtonTint = Color(0xFF0B6B4F),
+        iconButtonBorder = Color(0xFFE7D8B8),
+        badgeBg = Color(0xFF111111),
+        badgeText = Color(0xFFFFD84D),
+        badgeBorder = Color(0xFFC1272D),
+        badgeRadius = 12.dp,
+        navBg = Color(0xF7FFF8EA),
+        navBorder = Color(0xFFE7D8B8),
+        navActiveBg = Color(0xFFD9EFE4),
+        navActiveTint = Color(0xFF0B6B4F),
+        navInactiveTint = Color(0xFF6B5B47),
+        chorusBg = Color(0xFFFFF3D6),
+        chorusBorder = Color(0xFFE7C873),
+        chorusBarStart = Color(0xFF0B6B4F),
+        chorusBarEnd = Color(0xFFC1272D),
+        heartColor = Color(0xFFC1272D),
+        accentDot = Color(0xFFD9A441),
+    )
+
     UiStyle.LIQUID_GLASS -> AppStyleSpec(
         style = style,
         isDark = false,

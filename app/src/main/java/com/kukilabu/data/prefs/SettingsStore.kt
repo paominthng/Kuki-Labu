@@ -27,6 +27,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
 enum class UiStyle(val label: String, val subtitle: String) {
+    KUKI_HERITAGE("Kuki Heritage", "Flag green, white, red + woven pattern"),
     LIQUID_GLASS("Liquid Glass", "Ice-blue frosted glass"),
     M3_EXPRESSIVE("Material 3 Expressive", "Android 16 ocean teal"),
     LINEAR_DARK("Linear Dark", "Obsidian + indigo"),
@@ -94,7 +95,7 @@ enum class FontPreset(val label: String, val subtitle: String) {
 }
 
 data class UserSettings(
-    val uiStyle: UiStyle = UiStyle.LIQUID_GLASS,
+    val uiStyle: UiStyle = UiStyle.KUKI_HERITAGE,
     val theme: ThemeChoice = ThemeChoice.SYSTEM,
     val fontPreset: FontPreset = FontPreset.INTER,
     /** Index into the reader text scale, 0..5 (see docs/DESIGN.md, reader scale); 16 sp until chosen. */
@@ -466,7 +467,7 @@ class SettingsStore(private val context: Context) {
     suspend fun applyCustomTheme(theme: SavedCustomTheme) =
         context.dataStore.edit { p ->
             val resolvedStyle = runCatching { UiStyle.valueOf(theme.baseStyleName) }
-                .getOrDefault(UiStyle.LIQUID_GLASS)
+                .getOrDefault(UiStyle.KUKI_HERITAGE)
             p[Keys.uiStyle] = resolvedStyle.name
             p[Keys.variantOverrides] = VariantCodec.serializeOverrides(theme.overrides)
             if (p[Keys.theme] == ThemeChoice.DYNAMIC.name) {

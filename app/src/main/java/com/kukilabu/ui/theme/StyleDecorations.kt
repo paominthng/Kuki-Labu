@@ -18,7 +18,9 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Fill
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.kukilabu.domain.UiVariantOverrides
@@ -323,6 +325,56 @@ fun AmbientStyleBackdrop(
                             listOf(Color(0xFFDCE4EE), Color(0xFFF1F5F9), Color(0xFFD5DFEC)),
                         ),
                     )
+                }
+            }
+
+            BackdropKind.KUKI_HERITAGE -> {
+                // Kuki flag diagonal (green / white / red, gold star colours) softened
+                // for reading, with the traditional woven band: black ground, red
+                // diamonds, gold and sky-blue motifs, along the top edge.
+                Canvas(Modifier.fillMaxSize()) {
+                    val w = size.width
+                    val h = size.height
+                    drawRect(Color(0xFFFFFBF2))
+                    // Soft flag corners: green top-left, red bottom-right.
+                    drawPath(
+                        Path().apply {
+                            moveTo(0f, 0f); lineTo(w * 0.62f, 0f); lineTo(0f, h * 0.34f); close()
+                        },
+                        color = Color(0x1F0B6B4F),
+                    )
+                    drawPath(
+                        Path().apply {
+                            moveTo(w, h); lineTo(w * 0.38f, h); lineTo(w, h * 0.66f); close()
+                        },
+                        color = Color(0x1AC1272D),
+                    )
+                    // Woven band.
+                    val bandH = 34.dp.toPx()
+                    drawRect(Color(0xFF111111), size = androidx.compose.ui.geometry.Size(w, bandH))
+                    drawRect(Color(0xFFC1272D), topLeft = Offset(0f, bandH), size = androidx.compose.ui.geometry.Size(w, 3.dp.toPx()))
+                    drawRect(Color(0xFFD9A441), topLeft = Offset(0f, bandH + 3.dp.toPx()), size = androidx.compose.ui.geometry.Size(w, 2.dp.toPx()))
+                    val step = 44.dp.toPx()
+                    var x = step / 2f
+                    var i = 0
+                    while (x < w + step) {
+                        val cy = bandH / 2f
+                        val r = 11.dp.toPx()
+                        val diamond = Path().apply {
+                            moveTo(x, cy - r); lineTo(x + r, cy); lineTo(x, cy + r); lineTo(x - r, cy); close()
+                        }
+                        drawPath(diamond, color = if (i % 2 == 0) Color(0xFF8F1D22) else Color(0xFF111111))
+                        drawPath(diamond, color = Color(0xFFFFD84D), style = Stroke(width = 1.6.dp.toPx()))
+                        val inner = 4.5.dp.toPx()
+                        drawPath(
+                            Path().apply {
+                                moveTo(x, cy - inner); lineTo(x + inner, cy); lineTo(x, cy + inner); lineTo(x - inner, cy); close()
+                            },
+                            color = if (i % 2 == 0) Color(0xFFFFD84D) else Color(0xFF35A7D9),
+                        )
+                        x += step
+                        i++
+                    }
                 }
             }
 

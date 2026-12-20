@@ -4,7 +4,7 @@ import com.kukilabu.domain.UiVariantOverrides
 
 /** The saved theme preset: Liquid Glass when none, or one this version does not know, is saved. */
 internal fun parseUiStyle(raw: String?): UiStyle =
-    runCatching { UiStyle.valueOf(raw ?: UiStyle.LIQUID_GLASS.name) }.getOrDefault(UiStyle.LIQUID_GLASS)
+    runCatching { UiStyle.valueOf(raw ?: UiStyle.KUKI_HERITAGE.name) }.getOrDefault(UiStyle.KUKI_HERITAGE)
 
 /**
  * The customizations left after picking [chosen] in the theme grid while
