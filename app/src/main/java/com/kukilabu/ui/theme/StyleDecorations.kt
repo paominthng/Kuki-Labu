@@ -335,19 +335,19 @@ fun AmbientStyleBackdrop(
                 Canvas(Modifier.fillMaxSize()) {
                     val w = size.width
                     val h = size.height
-                    drawRect(Color(0xFFFFFBF2))
+                    drawRect(Color(0xFF0A0C0B))
                     // Soft flag corners: green top-left, red bottom-right.
                     drawPath(
                         Path().apply {
                             moveTo(0f, 0f); lineTo(w * 0.62f, 0f); lineTo(0f, h * 0.34f); close()
                         },
-                        color = Color(0x1F0B6B4F),
+                        color = Color(0x590B6B4F),
                     )
                     drawPath(
                         Path().apply {
                             moveTo(w, h); lineTo(w * 0.38f, h); lineTo(w, h * 0.66f); close()
                         },
-                        color = Color(0x1AC1272D),
+                        color = Color(0x4DC1272D),
                     )
                     // Woven band.
                     val bandH = 34.dp.toPx()
